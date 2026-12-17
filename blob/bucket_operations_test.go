@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/kopexa-grc/common/blob"
+	"github.com/kopexa-grc/common/blob/driver"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/mock/gomock"
 )
@@ -97,6 +98,34 @@ func TestBucket_SignedURL(t *testing.T) {
 					Return("https://test-url.com/test-key", nil)
 			},
 			wantErr: false,
+		},
+		{
+			name: "GET URL with response content type",
+			key:  "test-key",
+			opts: &blob.SignedURLOptions{
+				Method:              http.MethodGet,
+				Expiry:              time.Hour,
+				ResponseContentType: "image/png",
+			},
+			setup: func() {
+				mockDriver.EXPECT().
+					SignedURL(gomock.Any(), "test-key", gomock.Cond(func(o *driver.SignedURLOptions) bool {
+						return o.ResponseContentType == "image/png"
+					})).
+					Return("https://test-url.com/test-key", nil)
+			},
+			wantErr: false,
+		},
+		{
+			name: "response content type on a PUT URL",
+			key:  "test-key",
+			opts: &blob.SignedURLOptions{
+				Method:              http.MethodPut,
+				Expiry:              time.Hour,
+				ResponseContentType: "image/png",
+			},
+			setup:   func() {},
+			wantErr: true,
 		},
 		{
 			name: "invalid method",

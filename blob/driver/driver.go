@@ -96,6 +96,15 @@ type SignedURLOptions struct {
 	// https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Disposition
 	ContentDisposition string
 
+	// ResponseContentType specifies the Content-Type header to be returned
+	// when the signed URL is accessed, in place of the type stored with the
+	// object. A signed PUT cannot always pin the type of what is uploaded, so
+	// this keeps a browser from rendering an object as whatever type its
+	// uploader stored, e.g. HTML put under an image's key.
+	//
+	// This field will not be set for any non-GET requests.
+	ResponseContentType string
+
 	// BeforeSign is a callback that will be called before each call to the
 	// the underlying service's sign functionality.
 	// asFunc converts its argument to driver-specific types.

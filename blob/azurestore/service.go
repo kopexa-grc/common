@@ -190,6 +190,7 @@ func (blockBlob *BlockBlob) SignedURL(_ context.Context, opts *driver.SignedURLO
 		StartTime:          start,
 		ExpiryTime:         expiry,
 		ContentDisposition: opts.ContentDisposition,
+		ContentType:        opts.ResponseContentType,
 	}
 
 	qps, err := sasValues.SignWithSharedKey(blockBlob.credential)
