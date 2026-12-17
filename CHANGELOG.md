@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.68.0](https://github.com/kopexa-grc/common/compare/v1.67.2...v1.68.0) (2026-12-17)
+
+
+### Features
+
+* **blob:** let signed GET URLs set the response Content-Type ([61916e8](https://github.com/kopexa-grc/common/commit/61916e81c461b67868239c7c0b5e9cc4b5cb5358))
+
 ## [1.67.2](https://github.com/kopexa-grc/common/compare/v1.67.1...v1.67.2) (2026-11-15)
 
 
